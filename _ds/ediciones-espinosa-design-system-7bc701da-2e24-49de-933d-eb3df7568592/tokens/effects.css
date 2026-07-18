@@ -1,0 +1,27 @@
+:root {
+  /* ---- Corner radii ---- */
+  --radius-sm: 6px;
+  --radius-md: 12px;     /* buttons, inputs, chips */
+  --radius-lg: 18px;     /* cards */
+  --radius-xl: 28px;     /* hero panels, feature blocks */
+  --radius-pill: 999px;
+
+  /* ---- Shadows (soft, cool-neutral — no harsh black) ---- */
+  --shadow-xs: 0 1px 2px rgba(28, 27, 34, 0.06);
+  --shadow-sm: 0 2px 8px rgba(28, 27, 34, 0.07);
+  --shadow-md: 0 8px 24px rgba(28, 27, 34, 0.10);
+  --shadow-lg: 0 18px 48px rgba(28, 27, 34, 0.14);
+  --shadow-primary: 0 8px 20px rgba(255, 94, 0, 0.28);   /* orange CTA lift */
+
+  /* ---- Focus ring ---- */
+  --focus-ring: 0 0 0 3px rgba(19, 175, 240, 0.45); /* @kind shadow */
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1); /* @kind other */
+  --dur-fast: 120ms; /* @kind other */
+  --dur-med: 220ms; /* @kind other */
+
+  /* ---- Signature brand gradient (hero panels) ---- */
+  --gradient-brand: linear-gradient(120deg, #FF5E00 0%, #FF8A3D 55%, #13AFF0 140%); /* @kind color */
+  --gradient-cool: linear-gradient(135deg, #13AFF0 0%, #4A2C7A 100%); /* @kind color */
+}

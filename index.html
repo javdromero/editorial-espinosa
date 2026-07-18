@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect width="200" height="140" fill="#4A2C7A"/><g fill="none" stroke="#fff" stroke-width="2" opacity="0.6"><rect x="60" y="40" width="80" height="60" rx="10"/><line x1="80" y1="55" x2="120" y2="55"/><line x1="80" y1="70" x2="120" y2="70"/><line x1="80" y1="85" x2="105" y2="85"/></g></svg></template>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/ediciones-espinosa-design-system-7bc701da-2e24-49de-933d-eb3df7568592/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/ediciones-espinosa-design-system-7bc701da-2e24-49de-933d-eb3df7568592/tokens/colors.css">
+<link rel="stylesheet" href="_ds/ediciones-espinosa-design-system-7bc701da-2e24-49de-933d-eb3df7568592/tokens/typography.css">
+<link rel="stylesheet" href="_ds/ediciones-espinosa-design-system-7bc701da-2e24-49de-933d-eb3df7568592/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/ediciones-espinosa-design-system-7bc701da-2e24-49de-933d-eb3df7568592/tokens/effects.css">
+<link rel="stylesheet" href="_ds/ediciones-espinosa-design-system-7bc701da-2e24-49de-933d-eb3df7568592/styles.css">
+<script src="_ds/ediciones-espinosa-design-system-7bc701da-2e24-49de-933d-eb3df7568592/_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--surface-subtle);font-family:var(--font-body,system-ui,sans-serif);color:var(--text-strong)}
+  a{color:var(--text-link)}
+  a:hover{color:var(--text-link-hover)}
+  .ee-btn:hover{filter:brightness(.96)}
+  .ee-btn:active{transform:scale(.98)}
+  .ee-chip:hover{border-color:var(--brand-blue)}
+  .ee-featured-grid, .ee-catalog-grid{ perspective:1400px }
+  .ee-product-card{
+    transform:scale(0.93) rotateX(0deg) rotateY(0deg) translateY(0);
+    transform-style:preserve-3d;
+    transition:transform 420ms var(--ease-standard), box-shadow 420ms var(--ease-standard);
+    box-shadow:var(--shadow-sm), 2px 3px 0 -1px #fff, 3px 4px 0 -1px var(--border-subtle), 5px 7px 12px rgba(30,20,50,0.10);
+  }
+  .ee-product-card:hover{
+    transform:scale(1) rotateX(3deg) rotateY(-7deg) translateY(-6px);
+    box-shadow:var(--shadow-md), 5px 6px 0 -1px #fff, 8px 10px 0 -1px var(--border-subtle), 14px 20px 26px rgba(30,20,50,0.22);
+  }
+  .ee-product-card img{transition:transform 420ms var(--ease-standard)}
+  .ee-product-card:hover img{transform:scale(1.04)}
+  [data-card-depth="plano"] .ee-product-card{ transform:none; box-shadow:var(--shadow-sm) }
+  [data-card-depth="plano"] .ee-product-card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-md) }
+  [data-card-depth="pronunciado"] .ee-product-card{ transform:scale(0.9) }
+  [data-card-depth="pronunciado"] .ee-product-card:hover{
+    transform:scale(1.03) rotateX(5deg) rotateY(-11deg) translateY(-9px);
+    box-shadow:var(--shadow-md), 7px 8px 0 -1px #fff, 11px 13px 0 -1px var(--border-subtle), 20px 28px 34px rgba(30,20,50,0.28);
+  }
+  .ee-iconbtn:hover{filter:brightness(.95)}
+  .ee-tile{transition:transform var(--dur-med) var(--ease-standard), box-shadow var(--dur-med) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard)}
+  .ee-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--brand-blue)}
+
+  @media (max-width: 900px) {
+    :root{ --container-pad: 20px; --section-gap: 64px; }
+    .ee-header-row{ gap:14px }
+    .ee-nav{ gap:2px }
+    .ee-nav a{ padding:8px 10px !important; font-size:14px !important }
+    .ee-hero-grid{ grid-template-columns:1fr !important; padding:40px 32px 0 !important }
+    .ee-hero-text{ padding-bottom:32px !important }
+    .ee-hero-covers{ align-self:center !important; transform:none !important; padding-bottom:32px !important }
+    .ee-stats-grid{ grid-template-columns:repeat(2,1fr) !important; gap:20px !important }
+    .ee-featured-grid{ grid-template-columns:repeat(2,1fr) !important }
+    .ee-benefits-grid{ grid-template-columns:1fr !important }
+    .ee-testimonials-grid{ grid-template-columns:1fr !important }
+    .ee-cta-band{ padding:36px 28px !important }
+    .ee-subjects-grid{ grid-template-columns:repeat(2,1fr) !important }
+    .ee-catalog-grid{ grid-template-columns:repeat(2,1fr) !important }
+    .ee-detail-grid{ grid-template-columns:1fr !important; gap:32px !important }
+    .ee-detail-sidebar{ position:static !important; max-width:340px; margin:0 auto }
+    .ee-inst-grid{ grid-template-columns:repeat(2,1fr) !important }
+    .ee-logos-grid{ grid-template-columns:repeat(4,1fr) !important }
+  }
+  @media (max-width: 640px) {
+    :root{ --container-pad: 16px; --section-gap: 48px; --grid-gap: 16px; }
+    .ee-header-row{ flex-wrap:wrap; padding:10px 16px !important }
+    .ee-header-row > a{ order:1 }
+    .ee-nav{ order:3; width:100%; margin-left:0 !important; justify-content:center }
+    .ee-header-row > div:last-child{ order:2; margin-left:auto !important }
+    .ee-hero-grid h1{ font-size:1.9rem !important }
+    .ee-hero-covers{ flex-direction:row }
+    .ee-stats-grid{ grid-template-columns:repeat(2,1fr) !important; padding:24px 16px !important }
+    .ee-stats-grid div div:first-child{ font-size:1.7rem !important }
+    .ee-featured-grid{ grid-template-columns:1fr !important }
+    .ee-testimonials-grid{ grid-template-columns:1fr !important }
+    .ee-subjects-grid{ grid-template-columns:1fr !important }
+    .ee-catalog-grid{ grid-template-columns:1fr !important }
+    .ee-inst-grid{ grid-template-columns:1fr !important }
+    .ee-logos-grid{ grid-template-columns:repeat(2,1fr) !important }
+    .ee-cta-band{ flex-direction:column; align-items:flex-start !important }
+    .ee-footer-top{ flex-direction:column; align-items:flex-start !important }
+  }
+</style>
+</helmet>
+<div data-card-depth="{{ cardDepth }}" style="min-height:100vh;display:flex;flex-direction:column;background-color:var(--surface-subtle);background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%234A2C7A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cpath d='M20 34c6-4 14-4 20 0c6-4 14-4 20 0v18c-6-4-14-4-20 0c-6-4-14-4-20 0z'/%3E%3Cline x1='40' y1='34' x2='40' y2='52'/%3E%3Cg transform='translate(112 98) rotate(35)'%3E%3Crect x='-3' y='-15' width='6' height='26' rx='2'/%3E%3Cpath d='M-3 11L0 19L3 11Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&quot;);background-repeat:repeat">
+
+<header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)">
+  <div className="ee-header-row" style="max-width:var(--container-max);margin:0 auto;padding:12px var(--container-pad);display:flex;align-items:center;gap:24px">
+    <a href="#" onClick="{{ navHome }}" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <img src="assets/logo.png" alt="Ediciones Espinosa" style="height:44px"/>
+    </a>
+    <nav className="ee-nav" style="display:flex;gap:6px;margin-left:12px">
+      <a href="#" onClick="{{ navHome }}" style="{{ homeLinkStyle }}">Inicio</a>
+      <a href="#" onClick="{{ navCatalog }}" style="{{ catalogLinkStyle }}">Catálogo</a>
+      <a href="#" onClick="{{ navInstitutions }}" style="{{ institutionsLinkStyle }}">Para instituciones</a>
+    </nav>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+      <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Button" variant="primary" icon="log-in" as="a" href="#" onClick="{{ preventDefault }}" hint-size="auto,44px">Accede a la Plataforma</x-import>
+    </div>
+  </div>
+</header>
+
+<div style="{{ pageWrapperStyle }}">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main>
+  <section style="padding:56px var(--container-pad) 0">
+    <div style="{{ heroPanelStyle }}">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 85% 20%, rgba(255,94,0,0.5), transparent 45%)"></div>
+      <div className="ee-hero-grid" style="position:relative;display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:center;padding:56px 56px 0">
+        <div className="ee-hero-text" style="padding-bottom:56px">
+          <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Badge" tone="new" solid="{{ true }}" hint-size="auto,26px">{{ heroBadgeLabel }}</x-import>
+          <h1 style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:var(--fs-display);line-height:1.05;letter-spacing:-0.01em;color:#fff;margin:18px 0 0">{{ heroHeadline }}</h1>
+          <p style="font-family:var(--font-body);font-size:var(--fs-lead);line-height:1.55;color:rgba(255,255,255,0.9);max-width:520px;margin:18px 0 28px">{{ heroLead }}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Button" variant="primary" icon="{{ heroPrimaryIcon }}" as="a" href="#" onClick="{{ heroPrimaryOnClick }}" hint-size="auto,48px">{{ heroPrimaryLabel }}</x-import>
+            <a href="#" onClick="{{ heroSecondaryOnClick }}" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-family:var(--font-display);font-weight:var(--fw-bold);font-size:0.9375rem;border-radius:var(--radius-md);color:#fff;border:1.5px solid rgba(255,255,255,0.7);text-decoration:none;cursor:pointer" style-hover="border-color:#fff;background:rgba(255,255,255,0.12)">
+              <span>{{ heroSecondaryLabel }}</span>
+              <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="arrow-right" size="{{ 18 }}" color="#fff" hint-size="18px,18px"></x-import>
+            </a>
+          </div>
+        </div>
+        <div className="ee-hero-covers" style="align-self:end;display:flex;gap:16px;padding-bottom:0;transform:translateY(28px)">
+          <div role="img" aria-label="Portada" style="{{ heroCover1Style }}"></div>
+          <div role="img" aria-label="Portada" style="{{ heroCover2Style }}"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section ref="{{ revealRefs.stats }}" style="{{ statsSectionStyle }}">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad)">
+    <div className="ee-stats-grid" style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:36px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+      <div style="text-align:center">
+        <div style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:2.5rem;color:var(--brand-purple)">+{{ statsValues.a }}</div>
+        <div style="font-family:var(--font-body);font-size:14px;color:var(--text-body);margin-top:4px">Títulos digitales</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:2.5rem;color:var(--brand-purple)">{{ statsValues.b }}</div>
+        <div style="font-family:var(--font-body);font-size:14px;color:var(--text-body);margin-top:4px">Niveles de bachillerato</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:2.5rem;color:var(--brand-purple)">{{ statsValues.c }}</div>
+        <div style="font-family:var(--font-body);font-size:14px;color:var(--text-body);margin-top:4px">Materias especializadas</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:2.5rem;color:var(--brand-purple)">100%</div>
+        <div style="font-family:var(--font-body);font-size:14px;color:var(--text-body);margin-top:4px">Acceso en línea</div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section ref="{{ revealRefs.featured }}" style="{{ featuredSectionStyle }}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:16px">
+      <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.SectionHeading" eyebrow="Biblioteca virtual" title="Explora nuestra Edición 2026" hint-size="auto,60px"></x-import>
+      <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Button" variant="ghost" icon-right="arrow-right" onClick="{{ navCatalog }}" hint-size="auto,44px">Ver todo el catálogo</x-import>
+    </div>
+    <div className="ee-featured-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap)">
+      <sc-for list="{{ featuredBooks }}" as="book" hint-placeholder-count="3">
+        <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.ProductCard" dc-props="{{ book }}" onClick="{{ book.onOpen }}" hint-size="100%,420px"></x-import>
+      </sc-for>
+    </div>
+  </section>
+
+  <section ref="{{ revealRefs.index }}" style="{{ indexSectionStyle }}">
+    <div style="text-align:center;max-width:720px;margin:0 auto">
+      <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-xs);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--brand-blue)">CONFIANZA INSTITUCIONAL</div>
+      <h2 style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:var(--fs-h2);line-height:var(--lh-snug);color:#fff;margin:12px 0 0">Respaldados por instituciones líderes</h2>
+      <p style="font-family:var(--font-body);font-size:var(--fs-body);color:rgba(255,255,255,0.75);margin:14px 0 0">Indexaciones y alianzas que certifican la calidad pedagógica de nuestros contenidos.</p>
+    </div>
+    <div className="ee-logos-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;max-width:760px;margin-left:auto;margin-right:auto">
+      <sc-for list="{{ logoItems }}" as="logo" hint-placeholder-count="8">
+        <div style="background:#fff;border-radius:12px;padding:10px 18px;display:flex;align-items:center;justify-content:center;gap:12px">
+          <div role="img" aria-label="{{ logo.label }}" style="{{ logo.style }}"></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section ref="{{ revealRefs.benefits }}" style="{{ benefitsSectionStyle }}">
+    <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.SectionHeading" eyebrow="POR QUÉ ELEGIRNOS" title="Beneficios de nuestra plataforma educativa" lead="Plataforma dinámica e intuitiva: el docente guía y acompaña, mientras tú aprendes a tu propio ritmo." align="left" hint-size="100%,120px"></x-import>
+<div className="ee-benefits-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px 40px;margin-top:48px">
+      <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:20px;padding-bottom:{{ b.paddingBottom }};border-bottom:{{ b.borderBottom }}">
+          <div style="width:64px;height:64px;flex:none;border-radius:50%;background:{{ b.tint }};display:flex;align-items:center;justify-content:center">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="{{ b.icon }}" size="{{ 30 }}" color="{{ b.color }}" hint-size="30px,30px"></x-import>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-h3);color:var(--text-heading)">{{ b.title }}</div>
+            <div style="font-family:var(--font-body);font-size:var(--fs-body);color:var(--text-body);margin-top:4px">{{ b.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section ref="{{ revealRefs.testimonials }}" style="{{ testimonialsSectionStyle }}">
+    <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.SectionHeading" eyebrow="LO QUE DICEN DE NOSOTROS" title="Comunidades educativas que ya aprenden con la PEEE" align="center" hint-size="100%,80px"></x-import>
+<div className="ee-testimonials-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px">
+      <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
+        <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:28px;display:flex;flex-direction:column;gap:16px">
+          <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="quote" size="{{ 22 }}" color="var(--brand-orange)" hint-size="22px,22px"></x-import>
+          <p style="font-family:var(--font-body);font-size:15px;line-height:1.55;color:var(--gray-800);margin:0;flex:1">{{ t.quote }}</p>
+          <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:13px;color:var(--text-heading)">{{ t.role }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section ref="{{ revealRefs.ctaBand }}" style="{{ ctaBandSectionStyle }}">
+    <div className="ee-cta-band" style="max-width:var(--container-max);margin:0 auto;background:var(--brand-purple);background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27120%27%20height=%27120%27%3E%3Cg%20fill=%27none%27%20stroke=%27rgba%28255,255,255,0.09%29%27%20stroke-width=%271.5%27%3E%3Cpath%20d=%27M0%2030H45M45%200V30M45%2030%2075%2030%2075%2060M75%200V15M90%2030H120M90%2030V60M0%2090H45M45%2060V120M90%2090H120M90%2090V120%27/%3E%3C/g%3E%3Cg%20fill=%27rgba%28255,255,255,0.18%29%27%3E%3Ccircle%20cx=%2745%27%20cy=%2730%27%20r=%272.5%27/%3E%3Ccircle%20cx=%2775%27%20cy=%2760%27%20r=%272.5%27/%3E%3Ccircle%20cx=%2790%27%20cy=%2790%27%20r=%272.5%27/%3E%3C/g%3E%3C/svg%3E);background-size:120px 120px;border-radius:var(--radius-xl);padding:48px 56px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-xs);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--brand-orange)">PARA INSTITUCIONES</div>
+        <h3 style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:var(--fs-h2);color:#fff;margin:10px 0 0">¿Diriges una institución educativa?</h3>
+        <p style="font-family:var(--font-body);font-size:var(--fs-body);color:rgba(255,255,255,0.78);margin:10px 0 0;max-width:480px">Lleva la Plataforma Educativa Ediciones Espinosa a tus estudiantes con licenciamiento institucional y acompañamiento docente.</p>
+        <div style="display:flex;gap:20px;margin-top:22px;flex-wrap:wrap">
+          <sc-for list="{{ ctaMiniProps }}" as="m" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="{{ m.icon }}" size="{{ 17 }}" color="#fff" hint-size="17px,17px"></x-import>
+              </span>
+              <span style="font-family:var(--font-display);font-weight:var(--fw-semibold);font-size:13px;color:rgba(255,255,255,0.9)">{{ m.title }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Button" variant="primary" icon-right="arrow-right" onClick="{{ navInstitutions }}" hint-size="auto,48px">Conoce más</x-import>
+    </div>
+  </section>
+</main>
+</sc-if>
+
+<sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ false }}">
+<main style="max-width:var(--container-max);margin:0 auto;padding:48px var(--container-pad) var(--section-gap)">
+  <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.SectionHeading" eyebrow="Biblioteca virtual" title="Catálogo Ediciones Espinosa" lead="Explora los libros por nivel y por materia. Cada título incluye contenido interactivo y metodologías de aprendizaje activo." hint-size="100%,120px"></x-import>
+
+  <div style="display:flex;gap:8px;margin-top:28px">
+    <button onClick="{{ showFilterView }}" style="{{ filterViewTabStyle }}">Filtros</button>
+    <button onClick="{{ showSubjectsView }}" style="{{ subjectsViewTabStyle }}">Por materias</button>
+  </div>
+
+  <sc-if value="{{ isSubjectsView }}" hint-placeholder-val="{{ false }}">
+<div className="ee-subjects-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px">
+      <sc-for list="{{ subjectTiles }}" as="tile" hint-placeholder-count="7">
+        <button onClick="{{ tile.onClick }}" className="ee-tile" style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:left;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-xs);padding:22px;cursor:pointer">
+          <span style="width:48px;height:48px;border-radius:var(--radius-md);background:var(--brand-blue-100);display:flex;align-items:center;justify-content:center">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="{{ tile.icon }}" size="{{ 24 }}" color="var(--brand-blue)" hint-size="24px,24px"></x-import>
+          </span>
+          <span style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:15px;color:var(--text-heading)">{{ tile.label }}</span>
+          <span style="font-family:var(--font-body);font-size:13px;color:var(--text-muted)">{{ tile.count }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isFilterView }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <div style="margin:24px 0 8px;max-width:440px">
+      <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Input" icon="search" placeholder="Busca un libro o materia…" value="{{ query }}" onChange="{{ onQueryChange }}" hint-size="100%,46px"></x-import>
+    </div>
+    <div style="display:flex;gap:10px;margin:18px 0;flex-wrap:wrap;align-items:center">
+      <span style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-right:4px">Nivel</span>
+      <sc-for list="{{ levelChips }}" as="lc" hint-placeholder-count="4">
+        <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Chip" selected="{{ lc.selected }}" onClick="{{ lc.onClick }}" hint-size="auto,38px">{{ lc.label }}</x-import>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center">
+      <span style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-right:4px">Materia</span>
+      <sc-for list="{{ subjectChips }}" as="subj" hint-placeholder-count="8">
+        <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Chip" selected="{{ subj.selected }}" onClick="{{ subj.onClick }}" hint-size="auto,38px">{{ subj.label }}</x-import>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-family:var(--font-body);font-size:14px;color:var(--text-muted)">{{ resultCountLabel }}</span>
+        <sc-if value="{{ hasActiveFilters }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ clearFilters }}" style="background:none;border:none;cursor:pointer;padding:0;font-family:var(--font-display);font-weight:var(--fw-semibold);font-size:13px;color:var(--text-link);display:inline-flex;align-items:center;gap:4px">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="x" size="{{ 14 }}" hint-size="14px,14px"></x-import>
+            Limpiar filtros
+          </button>
+        </sc-if>
+      </div>
+      <select value="{{ sort }}" onChange="{{ onSortChange }}" style="font-family:var(--font-display);font-weight:var(--fw-semibold);font-size:13px;color:var(--gray-700);border:1.5px solid var(--border-subtle);border-radius:var(--radius-md);padding:8px 12px;background:var(--surface-card);cursor:pointer">
+        <option value="relevancia">Ordenar: Relevancia</option>
+        <option value="titulo">Ordenar: Título A-Z</option>
+        <option value="nivel">Ordenar: Nivel</option>
+        <option value="nuevos">Ordenar: Novedades primero</option>
+      </select>
+    </div>
+
+    <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ isGridLayout }}" hint-placeholder-val="{{ true }}">
+        <div className="ee-catalog-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gap)">
+          <sc-for list="{{ sortedBooks }}" as="book" hint-placeholder-count="8">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.ProductCard" dc-props="{{ book }}" onClick="{{ book.onOpen }}" hint-size="100%,420px"></x-import>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isListLayout }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ sortedBooks }}" as="book" hint-placeholder-count="8">
+            <a href="#" onClick="{{ book.onOpen }}" style="display:flex;align-items:center;gap:16px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px 18px;text-decoration:none">
+              <div style="{{ book.thumbStyle }}"></div>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-xs);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--color-secondary)">{{ book.subject }}</div>
+                <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:16px;color:var(--text-strong);margin-top:2px">{{ book.title }}</div>
+                <div style="font-family:var(--font-body);font-size:13px;color:var(--text-body);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ book.blurb }}</div>
+              </div>
+              <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.LevelBadge" level="{{ book.level }}" size="sm" hint-size="30px,30px"></x-import>
+              <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="chevron-right" size="{{ 18 }}" color="var(--text-muted)" hint-size="18px,18px"></x-import>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:64px 0;text-align:center;color:var(--text-muted);font-family:var(--font-body)">No hay libros que coincidan con tu búsqueda.</div>
+    </sc-if>
+  </div>
+  </sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<main style="max-width:var(--container-max);margin:0 auto;padding:32px var(--container-pad) var(--section-gap)">
+  <a href="#" onClick="{{ navCatalog }}" style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;color:var(--text-link);font-family:var(--font-display);font-weight:var(--fw-semibold);font-size:14px;text-decoration:none;margin-bottom:24px">
+    <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="arrow-left" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+    Volver al catálogo
+  </a>
+  <div className="ee-detail-grid" style="display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start">
+    <div className="ee-detail-sidebar" style="position:sticky;top:88px">
+      <div role="img" aria-label="{{ currentBook.title }}" style="{{ currentBook.coverStyle }}"></div>
+      <div style="margin-top:16px">
+        <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Vista previa</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ currentBook.id }}-sample-1" shape="rounded" radius="8" placeholder="Página" style="width:100%;aspect-ratio:3/4" hint-size="100%,90px"></x-import>
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ currentBook.id }}-sample-2" shape="rounded" radius="8" placeholder="Página" style="width:100%;aspect-ratio:3/4" hint-size="100%,90px"></x-import>
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ currentBook.id }}-sample-3" shape="rounded" radius="8" placeholder="Página" style="width:100%;aspect-ratio:3/4" hint-size="100%,90px"></x-import>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Button" variant="primary" icon="log-in" full-width="{{ true }}" as="a" href="#" onClick="{{ preventDefault }}" hint-size="100%,48px">Leer en la Plataforma</x-import>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px">
+        <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.LevelBadge" level="{{ currentBook.level }}" show-label="{{ true }}" hint-size="auto,44px"></x-import>
+        <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Badge" tone="blue" hint-size="auto,26px">{{ currentBook.subject }}</x-import>
+        <sc-if value="{{ currentBook.isNew }}" hint-placeholder-val="{{ false }}">
+          <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Badge" tone="new" solid="{{ true }}" hint-size="auto,26px">Nueva Edición</x-import>
+        </sc-if>
+      </div>
+      <h1 style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:var(--fs-h1);line-height:1.1;color:var(--text-heading);margin:0">{{ currentBook.title }}</h1>
+      <p style="font-family:var(--font-body);font-size:var(--fs-lead);line-height:1.55;color:var(--text-body);margin-top:16px;max-width:640px">{{ currentBook.longBlurb }}</p>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border-subtle);margin-top:32px;padding-bottom:0">
+        <sc-for list="{{ pedagogyTabs }}" as="tab" hint-placeholder-count="6">
+          <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="{{ tab.icon }}" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+            <span>{{ tab.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="background:var(--surface-subtle);border-radius:var(--radius-lg);padding:28px;margin-top:24px">
+        <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:16px;color:var(--gray-900);margin-bottom:6px">{{ activeTabLabel }}</div>
+        <p style="font-family:var(--font-body);font-size:15px;line-height:1.55;color:var(--text-body);margin:0">Contenido interactivo disponible en el visor del libro. Cada sección aplica la metodología de aprendizaje activo de Ediciones Espinosa, con actividades y recursos descargables.</p>
+      </div>
+
+      <h2 style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-h3);color:var(--text-heading);margin-top:40px;margin-bottom:14px">Unidades del libro</h2>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ units }}" as="u" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px 18px">
+            <span style="width:32px;height:32px;border-radius:8px;background:var(--brand-blue-100);color:var(--brand-blue-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:14px;flex-shrink:0">{{ u.n }}</span>
+            <span style="font-family:var(--font-body);font-size:15px;color:var(--gray-800)">{{ u.label }}</span>
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="chevron-right" size="{{ 18 }}" color="var(--text-muted)" style="margin-left:auto" hint-size="18px,18px"></x-import>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isInstitutions }}" hint-placeholder-val="{{ false }}">
+<main style="max-width:var(--container-max);margin:0 auto;padding:56px var(--container-pad) var(--section-gap)">
+  <div style="max-width:640px">
+    <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-xs);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--color-primary)">PARA INSTITUCIONES</div>
+    <h1 style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:var(--fs-h1);line-height:1.1;color:var(--text-heading);margin:12px 0 0">Lleva la Plataforma Educativa Ediciones Espinosa a tu institución</h1>
+    <p style="font-family:var(--font-body);font-size:var(--fs-lead);line-height:1.55;color:var(--text-body);margin-top:18px">Licenciamiento institucional, seguimiento del progreso de tus estudiantes y acompañamiento docente para el bachillerato técnico.</p>
+  </div>
+
+  <div className="ee-inst-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px">
+    <sc-for list="{{ institutionValueProps }}" as="v" hint-placeholder-count="4">
+      <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:28px;display:flex;flex-direction:column;gap:16px">
+        <div style="width:52px;height:52px;border-radius:14px;background:var(--brand-purple-100);display:flex;align-items:center;justify-content:center">
+          <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="{{ v.icon }}" size="{{ 26 }}" color="var(--brand-purple)" hint-size="26px,26px"></x-import>
+        </div>
+        <div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-h3);color:var(--text-heading)">{{ v.title }}</div>
+        <div style="font-family:var(--font-body);font-size:14px;line-height:1.5;color:var(--text-body)">{{ v.desc }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:var(--section-gap);background:var(--brand-purple);background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27120%27%20height=%27120%27%3E%3Cg%20fill=%27none%27%20stroke=%27rgba%28255,255,255,0.09%29%27%20stroke-width=%271.5%27%3E%3Cpath%20d=%27M0%2030H45M45%200V30M45%2030%2075%2030%2075%2060M75%200V15M90%2030H120M90%2030V60M0%2090H45M45%2060V120M90%2090H120M90%2090V120%27/%3E%3C/g%3E%3Cg%20fill=%27rgba%28255,255,255,0.18%29%27%3E%3Ccircle%20cx=%2745%27%20cy=%2730%27%20r=%272.5%27/%3E%3Ccircle%20cx=%2775%27%20cy=%2760%27%20r=%272.5%27/%3E%3Ccircle%20cx=%2790%27%20cy=%2790%27%20r=%272.5%27/%3E%3C/g%3E%3C/svg%3E);background-size:120px 120px;border-radius:var(--radius-xl);padding:56px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
+    <div>
+      <h2 style="font-family:var(--font-display);font-weight:var(--fw-extrabold);font-size:var(--fs-h2);color:#fff;margin:0">¿Conversamos sobre tu institución?</h2>
+      <p style="font-family:var(--font-body);font-size:var(--fs-body);color:rgba(255,255,255,0.75);margin:10px 0 0;max-width:480px">Escríbenos y te contamos cómo licenciar la plataforma para tus estudiantes.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Button" variant="primary" icon="message-circle" as="a" href="https://wa.me/593994743761" target="_blank" hint-size="auto,48px">WhatsApp</x-import>
+      <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Button" variant="outline" icon="mail" as="a" href="mailto:info@edicionesespinosa.com" style="{{ instMailBtnStyle }}" hint-size="auto,48px">info@edicionesespinosa.com</x-import>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+</div>
+
+<footer style="background:var(--brand-purple);background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27120%27%20height=%27120%27%3E%3Cg%20fill=%27none%27%20stroke=%27rgba%28255,255,255,0.09%29%27%20stroke-width=%271.5%27%3E%3Cpath%20d=%27M0%2030H45M45%200V30M45%2030%2075%2030%2075%2060M75%200V15M90%2030H120M90%2030V60M0%2090H45M45%2060V120M90%2090H120M90%2090V120%27/%3E%3C/g%3E%3Cg%20fill=%27rgba%28255,255,255,0.18%29%27%3E%3Ccircle%20cx=%2745%27%20cy=%2730%27%20r=%272.5%27/%3E%3Ccircle%20cx=%2775%27%20cy=%2760%27%20r=%272.5%27/%3E%3Ccircle%20cx=%2790%27%20cy=%2790%27%20r=%272.5%27/%3E%3C/g%3E%3C/svg%3E);background-size:120px 120px;margin-top:auto">
+  <div style="max-width:var(--container-max);margin:0 auto;padding:56px var(--container-pad) 40px">
+    <div className="ee-footer-top" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,0.15)">
+      <img src="assets/logo.png" alt="Ediciones Espinosa" style="height:64px;background:#fff;border-radius:14px;padding:8px"/>
+      <div style="display:flex;flex-wrap:wrap;gap:28px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:44px;height:44px;border-radius:var(--radius-md);background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="mail" size="{{ 20 }}" hint-size="20px,20px"></x-import>
+          </span>
+          <div><div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:13px;color:#fff">Correo</div><div style="font-size:13px;color:rgba(255,255,255,0.7)">info@edicionesespinosa.com</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:44px;height:44px;border-radius:var(--radius-md);background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="clock" size="{{ 20 }}" hint-size="20px,20px"></x-import>
+          </span>
+          <div><div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:13px;color:#fff">Horario</div><div style="font-size:13px;color:rgba(255,255,255,0.7)">Lun–Vie 09h00–17h30</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:44px;height:44px;border-radius:var(--radius-md);background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0">
+            <x-import component-from-global-scope="EdicionesEspinosaDesignSystem_7bc701.Icon" name="message-circle" size="{{ 20 }}" hint-size="20px,20px"></x-import>
+          </span>
+          <div><div style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:13px;color:#fff">WhatsApp</div><div style="font-size:13px;color:rgba(255,255,255,0.7)">099 474 3761</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:24px">
+      <div style="font-size:13px;color:rgba(255,255,255,0.6)">Derechos Reservados Ediciones Espinosa 2026</div>
+      <div style="display:flex;gap:20px;font-family:var(--font-display);font-weight:var(--fw-semibold);font-size:13px">
+        <a href="#" onClick="{{ navCatalog }}" style="color:rgba(255,255,255,0.85);text-decoration:none">Catálogo</a>
+        <a href="#" onClick="{{ navInstitutions }}" style="color:rgba(255,255,255,0.85);text-decoration:none">Para instituciones</a>
+        <a href="#" onClick="{{ preventDefault }}" style="color:rgba(255,255,255,0.85);text-decoration:none">Accede a la Plataforma</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;heroMood&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;institucional&quot;,&quot;options&quot;:[&quot;institucional&quot;,&quot;estudiante&quot;],&quot;tsType&quot;:&quot;'institucional' | 'estudiante'&quot;,&quot;section&quot;:&quot;Contenido&quot;},
+  &quot;motionEnabled&quot;: {&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},
+  &quot;catalogLayout&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;grid&quot;,&quot;options&quot;:[&quot;grid&quot;,&quot;list&quot;],&quot;tsType&quot;:&quot;'grid' | 'list'&quot;,&quot;section&quot;:&quot;Catálogo&quot;},
+  &quot;cardDepth&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;sutil&quot;,&quot;options&quot;:[&quot;plano&quot;,&quot;sutil&quot;,&quot;pronunciado&quot;],&quot;tsType&quot;:&quot;'plano' | 'sutil' | 'pronunciado'&quot;,&quot;section&quot;:&quot;Tarjetas&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    page: 'home', bookId: null, level: 0, subject: 'Todos', query: '', tab: 0,
+    books: [], subjects: ['Todos'], sort: 'relevancia', catalogView: 'filters',
+    revealed: {}, statsValues: { a: 0, b: 0, c: 0 }, pageEntering: false,
+  };
+
+  componentDidMount() {
+    import('./ee-data.js').then(m => this.setState({ books: m.EE_BOOKS, subjects: m.EE_SUBJECTS }));
+    this._seen = {};
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const key = entry.target.dataset.revealKey;
+          this.io.unobserve(entry.target);
+          this.setState(s => ({ revealed: { ...s.revealed, [key]: true } }));
+          if (key === 'stats') this.animateStats();
+        }
+      });
+    }, { threshold: 0.2 });
+    // Safety net: if a section's ref never intersects (e.g. unusual layout/host), force it visible anyway.
+    this._revealFallback = setTimeout(() => {
+      const allKeys = ['stats', 'featured', 'index', 'benefits', 'testimonials', 'ctaBand'];
+      this.setState(s => {
+        const revealed = { ...s.revealed };
+        let changed = false;
+        allKeys.forEach(k => { if (!revealed[k]) { revealed[k] = true; changed = true; } });
+        return changed ? { revealed } : null;
+      });
+      if (!this.state.statsValues.a) this.animateStats();
+    }, 1600);
+  }
+
+  componentWillUnmount() { if (this.io) this.io.disconnect(); if (this._revealFallback) clearTimeout(this._revealFallback); }
+
+  animateStats() {
+    const targets = { a: 45, b: 3, c: 16 };
+    const start = performance.now(), dur = 900;
+    const step = (t) => {
+      const p = Math.min(1, (t - start) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      this.setState({ statsValues: { a: Math.round(targets.a * ease), b: Math.round(targets.b * ease), c: Math.round(targets.c * ease) } });
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  _transitionTo(patch) {
+    this.setState({ ...patch, pageEntering: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ pageEntering: false })));
+  }
+
+  nav(page) { this._transitionTo({ page }); }
+  openBook(book) { this._transitionTo({ page: 'detail', bookId: book.id, tab: 0 }); }
+  setLevel(n) { this.setState({ level: n }); }
+  setSubject(s) { this.setState({ subject: s }); }
+  setQuery(v) { this.setState({ query: v }); }
+  setTab(i) { this.setState({ tab: i }); }
+  setSort(v) { this.setState({ sort: v }); }
+  setCatalogView(v) { this.setState({ catalogView: v }); }
+  clearFilters() { this.setState({ level: 0, subject: 'Todos', query: '' }); }
+
+  revealRef(key) {
+    return (el) => {
+      if (!el || this.state.revealed[key] || !this.io) return;
+      el.dataset.revealKey = key;
+      this.io.observe(el);
+    };
+  }
+
+  renderVals() {
+    const { books, subjects, page, bookId, level, subject, query, tab, sort, catalogView, revealed, statsValues, pageEntering } = this.state;
+    const isHome = page === 'home', isCatalog = page === 'catalog', isDetail = page === 'detail', isInstitutions = page === 'institutions';
+    const heroMood = this.props.heroMood ?? 'institucional';
+    const motionEnabled = this.props.motionEnabled ?? true;
+    const catalogLayout = this.props.catalogLayout ?? 'grid';
+    const cardDepth = this.props.cardDepth ?? 'sutil';
+
+    const heroCopyByMood = {
+      institucional: {
+        gradient: 'var(--gradient-cool)', badge: 'Edición 2026',
+        headline: 'Plataforma online para estudiantes de bachillerato',
+        lead: 'Abre las puertas al futuro de la educación. Accede a una educación de calidad sin importar tu ubicación ni tu ritmo.',
+        primaryLabel: 'Accede a la Plataforma', primaryIcon: 'log-in', primaryOnClick: (e) => e.preventDefault(),
+        secondaryLabel: 'Explorar catálogo', secondaryOnClick: () => this.nav('catalog'),
+      },
+      estudiante: {
+        gradient: 'var(--gradient-brand)', badge: 'Aprende a tu ritmo',
+        headline: 'Tu bachillerato técnico, siempre a un clic',
+        lead: 'Estudia cuando quieras y repasa las veces que necesites, con contenido interactivo pensado para ti.',
+        primaryLabel: 'Explorar catálogo', primaryIcon: 'arrow-right', primaryOnClick: () => this.nav('catalog'),
+        secondaryLabel: 'Accede a la Plataforma', secondaryOnClick: (e) => e.preventDefault(),
+      },
+    };
+    const heroCopy = heroCopyByMood[heroMood];
+
+    const navStyle = (active) => ({
+      padding: '8px 14px', borderRadius: 'var(--radius-md)', fontFamily: 'var(--font-display)',
+      fontWeight: 'var(--fw-semibold)', fontSize: '15px', textDecoration: 'none',
+      color: active ? 'var(--color-primary)' : 'var(--gray-700)',
+      background: active ? 'var(--brand-orange-100)' : 'transparent',
+    });
+
+    const pageWrapperStyle = motionEnabled ? {
+      transition: 'opacity 260ms var(--ease-standard), transform 260ms var(--ease-standard)',
+      opacity: pageEntering ? 0 : 1,
+      transform: pageEntering ? 'translateY(10px)' : 'translateY(0)',
+    } : { opacity: 1, transform: 'none' };
+
+    const revealable = (key, staticStyle) => motionEnabled ? {
+      ...staticStyle,
+      opacity: revealed[key] ? 1 : 0,
+      transform: revealed[key] ? 'translateY(0)' : 'translateY(24px)',
+      transition: 'opacity 600ms var(--ease-standard), transform 600ms var(--ease-standard)',
+    } : { ...staticStyle, opacity: 1, transform: 'none' };
+
+    const CIRCUIT_BG = 'url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27120%27%20height=%27120%27%3E%3Cg%20fill=%27none%27%20stroke=%27rgba%28255,255,255,0.09%29%27%20stroke-width=%271.5%27%3E%3Cpath%20d=%27M0%2030H45M45%200V30M45%2030%2075%2030%2075%2060M75%200V15M90%2030H120M90%2030V60M0%2090H45M45%2060V120M90%2090H120M90%2090V120%27/%3E%3C/g%3E%3Cg%20fill=%27rgba%28255,255,255,0.18%29%27%3E%3Ccircle%20cx=%2745%27%20cy=%2730%27%20r=%272.5%27/%3E%3Ccircle%20cx=%2775%27%20cy=%2760%27%20r=%272.5%27/%3E%3Ccircle%20cx=%2790%27%20cy=%2790%27%20r=%272.5%27/%3E%3C/g%3E%3C/svg%3E)';
+    const withOpen = (b) => ({
+      ...b, onOpen: (e) => { e.preventDefault(); this.openBook(b); },
+      thumbStyle: { backgroundImage: `url(${b.cover})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '64px', height: '86px', borderRadius: '10px', flexShrink: 0 },
+    });
+    const featuredRaw = books.slice(0, 3);
+    const featuredBooks = featuredRaw.map(withOpen);
+    const fallbackCover = 'assets/covers/tic-1.jpeg';
+
+    let filteredBooks = books.filter(b =>
+      (level === 0 || b.level === level) &&
+      (subject === 'Todos' || b.subject === subject) &&
+      (query === '' || (b.title + b.subject).toLowerCase().includes(query.toLowerCase()))
+    );
+    const sortedBooks = [...filteredBooks];
+    if (sort === 'titulo') sortedBooks.sort((a, b) => a.title.localeCompare(b.title));
+    else if (sort === 'nivel') sortedBooks.sort((a, b) => a.level - b.level);
+    else if (sort === 'nuevos') sortedBooks.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+    const sortedBooksOpen = sortedBooks.map(withOpen);
+
+    const levelDefs = [[0, 'Todos'], [1, 'Nivel 1'], [2, 'Nivel 2'], [3, 'Nivel 3']];
+    const levelChips = levelDefs.map(([n, label]) => ({ key: 'lvl' + n, label, selected: n === level, onClick: () => this.setLevel(n) }));
+    const subjectChips = subjects.map(s => ({ key: s, label: s, selected: s === subject, onClick: () => this.setSubject(s) }));
+
+    const subjectIcons = { TIC: 'cpu', 'Robótica': 'bot', 'Electrónica': 'zap', Redes: 'network', 'Programación': 'code-2', 'Sistemas Operativos': 'monitor-cog', 'Soporte Técnico': 'wrench' };
+    const subjectTiles = subjects.filter(s => s !== 'Todos').map(s => ({
+      key: s, label: s, icon: subjectIcons[s] || 'book-open',
+      count: books.filter(b => b.subject === s).length + ' título' + (books.filter(b => b.subject === s).length === 1 ? '' : 's'),
+      onClick: () => { this.setSubject(s); this.setCatalogView('filters'); },
+    }));
+
+    const pedagogyTabsStatic = [
+      ['Ver contenido', 'book-open'],
+      ['Aprendizaje Basado en Proyectos', 'folder-kanban'],
+      ['Aprendizaje en Contextos Reales', 'globe'],
+      ['Role Playing', 'users'],
+      ['Metodología STEAM', 'flask-conical'],
+      ['Referencias Bibliográficas', 'bookmark'],
+    ];
+    const pedagogyTabs = pedagogyTabsStatic.map(([label, icon], i) => ({
+      key: 'tab' + i, label, icon,
+      style: {
+        display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '12px 14px',
+        background: 'none', border: 'none',
+        borderBottom: i === tab ? '3px solid var(--color-primary)' : '3px solid transparent',
+        cursor: 'pointer', fontFamily: 'var(--font-display)', fontWeight: 'var(--fw-semibold)',
+        fontSize: '13.5px', color: i === tab ? 'var(--color-primary)' : 'var(--gray-600)', marginBottom: '-1px',
+      },
+      onClick: () => this.setTab(i),
+    }));
+    const activeTabLabel = pedagogyTabsStatic[tab][0];
+
+    const units = [
+      'Unidad 1 · Introducción y conceptos fundamentales',
+      'Unidad 2 · Herramientas y entornos de trabajo',
+      'Unidad 3 · Aplicación práctica y proyectos',
+      'Unidad 4 · Evaluación y metacognición',
+    ].map((label, i) => ({ key: 'u' + i, n: i + 1, label }));
+
+    const cb = books.find(b => b.id === bookId) || books[6] || books[0] || { id: 'sample', title: '', subject: '', level: 1, cover: fallbackCover, blurb: '', isNew: false };
+    const longBlurb = (cb.blurb || '') + ' Este libro digital combina teoría, actividades prácticas experimentales y evaluaciones interactivas, con acompañamiento del docente. Autor: Ph.D. Jaime Espinosa.';
+    const coverStyle = { backgroundImage: `url(${cb.cover || fallbackCover})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '100%', aspectRatio: '3 / 4', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-lg)' };
+    const currentBook = { ...cb, longBlurb, coverStyle };
+
+    const logoDefs = [
+      ['assets/logos/reicim.png', 'REICIM'], ['assets/logos/raem.png', 'RAEM'], ['assets/logos/orcid.png', 'ORCID'], ['assets/logos/isbn-1.png', 'ISBN'],
+      ['assets/logos/derechos-intelectuales.png', 'Servicio Nacional de Derechos Intelectuales'], ['assets/logos/codigo.png', 'Código Científico'],
+      ['assets/logos/letra-pro.png', 'LetraPro Editorial Científica'], ['assets/logos/los-andes.png', 'ISTLA "Los Andes"'],
+    ];
+    const logoItems = logoDefs.map(([src, label]) => ({
+      key: src, src, label,
+      style: { backgroundImage: `url(${src})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center', width: '70px', height: '34px' },
+    }));
+
+    const benefitsRaw = [
+      { icon: 'mouse-pointer-click', tint: 'var(--brand-blue-100)', color: 'var(--brand-blue)', title: 'Intuitiva', desc: 'Fácil de usar' },
+      { icon: 'monitor-play', tint: 'var(--brand-orange-100)', color: 'var(--brand-orange)', title: 'E-Learning', desc: 'Aprendizaje online' },
+      { icon: 'headset', tint: 'var(--brand-blue-100)', color: 'var(--brand-blue)', title: 'Educación remota', desc: 'Mediado por tecnologías' },
+      { icon: 'puzzle', tint: 'var(--brand-orange-100)', color: 'var(--brand-orange)', title: 'Herramienta didáctica', desc: 'Facilita el aprendizaje y la enseñanza' },
+    ];
+    const benefits = benefitsRaw.map((b, i) => ({ ...b, key: 'ben' + i, borderBottom: i < 2 ? '1px solid var(--border-subtle)' : 'none', paddingBottom: i < 2 ? '28px' : '0' }));
+
+    const testimonials = [
+      { key: 't1', quote: 'La plataforma ha facilitado muchísimo el seguimiento del aprendizaje de nuestros estudiantes de bachillerato técnico.', role: 'Coordinador Académico, institución técnica' },
+      { key: 't2', quote: 'Los contenidos interactivos y la metodología STEAM hacen que las clases sean mucho más dinámicas.', role: 'Docente de Informática' },
+      { key: 't3', quote: 'Puedo estudiar a mi propio ritmo y repasar los temas antes de cada evaluación.', role: 'Estudiante de bachillerato técnico' },
+    ];
+
+    const institutionValueProps = [
+      { key: 'i1', icon: 'building-2', title: 'Licencias institucionales', desc: 'Acceso para todos tus estudiantes bajo una sola licencia, con gestión centralizada.' },
+      { key: 'i2', icon: 'bar-chart-3', title: 'Seguimiento de progreso', desc: 'Visualiza el avance de tus estudiantes y detecta oportunidades de refuerzo.' },
+      { key: 'i3', icon: 'graduation-cap', title: 'Capacitación docente', desc: 'Acompañamiento y formación para tu equipo en la metodología PEEE.' },
+      { key: 'i4', icon: 'headset', title: 'Soporte dedicado', desc: 'Atención directa por WhatsApp y correo para tu institución.' },
+    ];
+    const ctaMiniProps = institutionValueProps.slice(0, 3);
+
+    const resultCountLabel = filteredBooks.length + (filteredBooks.length === 1 ? ' libro' : ' libros');
+    const hasActiveFilters = level !== 0 || subject !== 'Todos' || query !== '';
+
+    const tabBtnStyle = (active) => ({
+      padding: '8px 16px', borderRadius: 'var(--radius-pill)', border: '1.5px solid ' + (active ? 'var(--color-secondary)' : 'var(--border-subtle)'),
+      background: active ? 'var(--color-secondary)' : 'var(--surface-card)', color: active ? '#fff' : 'var(--text-body)',
+      fontFamily: 'var(--font-display)', fontWeight: 'var(--fw-semibold)', fontSize: '13px', cursor: 'pointer',
+    });
+
+    return {
+      isHome, isCatalog, isDetail, isInstitutions,
+      navHome: () => this.nav('home'),
+      navCatalog: () => this.nav('catalog'),
+      navInstitutions: () => this.nav('institutions'),
+      preventDefault: (e) => e.preventDefault(),
+      homeLinkStyle: navStyle(isHome),
+      catalogLinkStyle: navStyle(isCatalog || isDetail),
+      institutionsLinkStyle: navStyle(isInstitutions),
+      instMailBtnStyle: { color: '#fff', borderColor: 'rgba(255,255,255,0.7)' },
+      pageWrapperStyle,
+      revealRefs: {
+        stats: this.revealRef('stats'), featured: this.revealRef('featured'), index: this.revealRef('index'),
+        benefits: this.revealRef('benefits'), testimonials: this.revealRef('testimonials'), ctaBand: this.revealRef('ctaBand'),
+      },
+      statsSectionStyle: revealable('stats', { maxWidth: 'var(--container-max)', margin: 'var(--section-gap) auto 0', padding: '0 var(--container-pad)' }),
+      featuredSectionStyle: revealable('featured', { maxWidth: 'var(--container-max)', margin: '0 auto', padding: 'var(--section-gap) var(--container-pad) 0' }),
+      indexSectionStyle: revealable('index', { maxWidth: 'var(--container-max)', margin: 'var(--section-gap) auto 0', padding: '72px 56px', background: 'var(--surface-invert)', backgroundImage: CIRCUIT_BG, backgroundSize: '120px 120px', borderRadius: 'var(--radius-xl)' }),
+      benefitsSectionStyle: revealable('benefits', { maxWidth: 'var(--container-max)', margin: '0 auto', padding: 'var(--section-gap) var(--container-pad)' }),
+      testimonialsSectionStyle: revealable('testimonials', { maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--container-pad) var(--section-gap)' }),
+      ctaBandSectionStyle: revealable('ctaBand', { padding: '0 var(--container-pad) var(--section-gap)' }),
+      statsValues: motionEnabled ? statsValues : { a: 45, b: 3, c: 16 },
+      heroPanelStyle: { maxWidth: 'var(--container-max)', margin: '0 auto', background: heroCopy.gradient, borderRadius: 'var(--radius-xl)', overflow: 'hidden', position: 'relative' },
+      heroBadgeLabel: heroCopy.badge, heroHeadline: heroCopy.headline, heroLead: heroCopy.lead,
+      heroPrimaryLabel: heroCopy.primaryLabel, heroPrimaryIcon: heroCopy.primaryIcon, heroPrimaryOnClick: heroCopy.primaryOnClick,
+      heroSecondaryLabel: heroCopy.secondaryLabel, heroSecondaryOnClick: heroCopy.secondaryOnClick,
+      isGridLayout: catalogLayout === 'grid', isListLayout: catalogLayout === 'list',
+      cardDepth,
+      heroCover1Style: { backgroundImage: `url(${(featuredRaw[0] && featuredRaw[0].cover) || fallbackCover})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '50%', aspectRatio: '3 / 4', borderRadius: '12px', boxShadow: 'var(--shadow-lg)', transform: 'rotate(-4deg)' },
+      heroCover2Style: { backgroundImage: `url(${(featuredRaw[1] && featuredRaw[1].cover) || fallbackCover})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '50%', aspectRatio: '3 / 4', borderRadius: '12px', boxShadow: 'var(--shadow-lg)', transform: 'rotate(4deg) translateY(18px)' },
+      featuredBooks,
+      logoItems,
+      benefits,
+      testimonials,
+      institutionValueProps, ctaMiniProps,
+      query, onQueryChange: (e) => this.setQuery(e.target.value),
+      sort, onSortChange: (e) => this.setSort(e.target.value),
+      levelChips, subjectChips,
+      isFilterView: catalogView === 'filters', isSubjectsView: catalogView === 'subjects',
+      showFilterView: () => this.setCatalogView('filters'), showSubjectsView: () => this.setCatalogView('subjects'),
+      filterViewTabStyle: tabBtnStyle(catalogView === 'filters'), subjectsViewTabStyle: tabBtnStyle(catalogView === 'subjects'),
+      subjectTiles,
+      sortedBooks: sortedBooksOpen, hasResults: filteredBooks.length > 0, noResults: filteredBooks.length === 0,
+      hasActiveFilters, clearFilters: () => this.clearFilters(),
+      resultCountLabel,
+      currentBook, pedagogyTabs, activeTabLabel, units,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

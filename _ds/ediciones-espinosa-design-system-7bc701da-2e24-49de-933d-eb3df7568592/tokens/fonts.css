@@ -1,0 +1,5 @@
+/* Webfonts — Montserrat (headings) + Source Sans 3 (body, successor to Source Sans Pro).
+   Substitution note: the site ships "Source Sans Pro"; Google now serves it as
+   "Source Sans 3" (same design, updated metrics). Swap for the exact licensed
+   family if the client requires pixel parity. Flagged in readme.md. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap");
